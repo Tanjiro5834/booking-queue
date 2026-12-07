@@ -1,0 +1,253 @@
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.container > h1 {
+  text-align: center;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin: 0 0 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.05s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.card > button {
+  width: 100%;
+}
+
+.msg {
+  margin-top: 16px;
+  padding: 10px 14px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.msg.success {
+  color: var(--ok-text);
+  background: var(--ok-bg);
+}
+
+.msg.error {
+  color: var(--err-text);
+  background: var(--err-bg);
+}
+
+/* Generic table styling para sa AppointmentList */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 18px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Palitan ang dating `.card > button` rule */
+form.card > button[type="submit"],
+.card > button:not(.icon-btn) {
+  width: 100%;
+}
+
+/* Table wrapper para sa horizontal scroll */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+td {
+  white-space: nowrap;
+}
+
+/* Status badges */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+}
+.badge.pending {
+  color: #b45309;
+  background: #fef3c7;
+  border-color: #fde68a;
+}
+.badge.confirmed {
+  color: #1d4ed8;
+  background: #dbeafe;
+  border-color: #bfdbfe;
+}
+.badge.completed {
+  color: var(--ok-text);
+  background: var(--ok-bg);
+  border-color: transparent;
+}
+.badge.cancelled {
+  color: var(--err-text);
+  background: var(--err-bg);
+  border-color: transparent;
+}
+.badge.no_show {
+  color: var(--muted);
+}
+
+@media (prefers-color-scheme: dark) {
+  .badge.pending {
+    color: #fcd34d;
+    background: #3a2c0a;
+    border-color: transparent;
+  }
+  .badge.confirmed {
+    color: #93c5fd;
+    background: #12233f;
+    border-color: transparent;
+  }
+}
+
+/* Action buttons */
+.actions {
+  display: flex;
+  gap: 6px;
+}
+.icon-btn {
+  margin: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+}
+.icon-btn:hover:not(:disabled) {
+  background: var(--border);
+}
+.icon-btn.danger:hover:not(:disabled) {
+  background: var(--err-bg);
+  color: var(--err-text);
+}
+.icon-btn.ok:hover:not(:disabled) {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 0 8px;
+}

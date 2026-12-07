@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f9;
+  --surface: #ffffff;
+  --input-bg: #f8f9fc;
+  --text: #1c1e26;
+  --muted: #6b7280;
+  --border: #e3e5ec;
+  --primary: #6d4aff;
+  --primary-hover: #5836e6;
+  --ok-bg: #e7f8ee;
+  --ok-text: #137a3f;
+  --err-bg: #fdeaea;
+  --err-text: #b42318;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1015;
+    --surface: #181a22;
+    --input-bg: #1f222c;
+    --text: #eef0f6;
+    --muted: #9aa1b2;
+    --border: #2a2d3a;
+    --primary: #8b6bff;
+    --primary-hover: #a18aff;
+    --ok-bg: #12301f;
+    --ok-text: #6ee7a0;
+    --err-bg: #3a1618;
+    --err-text: #ff9b94;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    16px/1.5 system-ui,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
